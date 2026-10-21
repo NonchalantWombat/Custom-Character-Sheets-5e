@@ -1,26 +1,158 @@
-.hue-rotate-icon {
-  display: inline-block;
-  width: 18px;
-  height: 18px;
-  margin-left: 5px;
-  cursor: pointer;
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: right;
-  border: none;
-  padding: 0;
+/* ============================================
+   1. Custom Sheet Banner & Filter Overrides
+   ============================================ */
+.dnd5e2.sheet.actor[data-custom-banner="true"] .window-content::before,
+.dnd5e2.sheet.actor.dnd5e-theme-dark[data-custom-banner="true"] .window-content::before,
+.theme-dark .dnd5e2.sheet.actor[data-custom-banner="true"] .window-content::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 260px;
+  border-radius: 5px 5px 0 0;
+  opacity: 1;
+  background-image: var(--custom-sheet-banner) !important;
+  background-repeat: no-repeat !important;
+  background-position: top center !important;
+  background-size: cover !important;
+  filter: hue-rotate(var(--custom-sheet-hue, 0deg)) saturate(var(--custom-sheet-saturation, 100%)) !important;
+  -webkit-mask-image: linear-gradient(to bottom, black, transparent);
+  mask-image: linear-gradient(to bottom, black, transparent);
+  pointer-events: none;
 }
 
-.hue-rotate-icon:hover {
+/* ============================================
+   2. UI Group 1: Frames, Filigree & Stat Shields
+   ============================================ */
+.dnd5e2.sheet.actor[data-custom-frame="true"] filigree-box > svg,
+.dnd5e2.sheet.actor[data-custom-frame="true"] .ac,
+.dnd5e2.sheet.actor[data-custom-frame="true"] .death-tray {
+  --dnd5e-color-gold: #9f9275;
+  filter: hue-rotate(var(--custom-frame-hue, 0deg)) saturate(var(--custom-frame-saturation, 100%));
+}
+
+.dnd5e2.sheet.actor[data-custom-frame="true"] .portrait > img {
+  border-color: var(--dnd5e-color-gold);
+}
+
+/* ============================================
+   3. UI Group 2: Headers & Navigation Tabs
+   ============================================ */
+.dnd5e2.sheet.actor[data-custom-header="true"] .items-header,
+.dnd5e2.sheet.actor[data-custom-header="true"] .card .header,
+.dnd5e2.sheet.actor[data-custom-header="true"] .sheet-navigation .item,
+.dnd5e2.sheet.actor[data-custom-header="true"] nav.tabs .item {
+  --dnd5e-color-gold: #9f9275;
+  filter: hue-rotate(var(--custom-header-hue, 0deg)) saturate(var(--custom-header-saturation, 100%));
+}
+
+.dnd5e2.sheet.actor[data-custom-header="true"] .items-header .collapser,
+.dnd5e2.sheet.actor[data-custom-header="true"] .items-header .gold-button,
+.dnd5e2.sheet.actor[data-custom-header="true"] .card .header .collapser,
+.dnd5e2.sheet.actor[data-custom-header="true"] .card .header .gold-button {
+  filter: hue-rotate(calc(var(--custom-button-hue, 0deg) - var(--custom-header-hue, 0deg)))
+          saturate(var(--custom-button-saturation, 100%));
+}
+
+/* ============================================
+   4. UI Group 3: Buttons, Pips & Badges
+   ============================================ */
+.dnd5e2.sheet.actor[data-custom-button="true"] .gold-button,
+.dnd5e2.sheet.actor[data-custom-button="true"] .inspiration,
+.dnd5e2.sheet.actor[data-custom-button="true"] proficiency-cycle,
+.dnd5e2.sheet.actor[data-custom-button="true"] .proficiency-cycle,
+.dnd5e2.sheet.actor[data-custom-button="true"] .pip,
+.dnd5e2.sheet.actor[data-custom-button="true"] .collapser,
+.dnd5e2.sheet.actor[data-custom-button="true"] slide-toggle {
+  --dnd5e-color-gold: #9f9275;
+  filter: hue-rotate(var(--custom-button-hue, 0deg)) saturate(var(--custom-button-saturation, 100%));
+}
+
+/* ============================================
+   5. UI Group 4: Ability Score Cards (Rectangles)
+   ============================================ */
+.dnd5e2.sheet.actor[data-custom-card="true"] .ability-score {
+  filter: hue-rotate(var(--custom-card-hue, 0deg)) saturate(var(--custom-card-saturation, 100%));
+}
+
+/* Isolate nested proficiency icons inside ability cards */
+.dnd5e2.sheet.actor[data-custom-card="true"] .ability-score proficiency-cycle,
+.dnd5e2.sheet.actor[data-custom-card="true"] .ability-score .proficiency-cycle {
+  filter: hue-rotate(calc(var(--custom-button-hue, 0deg) - var(--custom-card-hue, 0deg)))
+          saturate(var(--custom-button-saturation, 100%));
+}
+
+/* ============================================
+   6. Header Paint Bucket Button & Dialog UI
+   ============================================ */
+.window-header .hue-rotate-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-left: 4px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+
+.window-header .hue-rotate-icon-btn img.hue-rotate-icon {
+  width: 18px;
+  height: 18px;
+  border: none;
+  display: block;
+}
+
+.window-header .hue-rotate-icon-btn:hover {
   opacity: 0.8;
 }
 
-.hue-rotate-button {
-  color: var(--color-primary);
-  font-size: 14px;
+.dnd5e-custom-sheet-config {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.25rem;
 }
 
-.hue-rotate-button:hover {
-  color: var(--color-accent);
-  text-decoration: underline;
+.dnd5e-custom-sheet-config fieldset {
+  border: 1px solid var(--color-border-light-primary, #7a7971);
+  border-radius: 4px;
+  padding: 0.4rem 0.75rem;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.dnd5e-custom-sheet-config legend {
+  font-weight: 700;
+  padding: 0 0.35rem;
+  font-size: 0.85rem;
+}
+
+.dnd5e-custom-sheet-config .form-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.dnd5e-custom-sheet-config .form-group > label {
+  flex: 1;
+  font-weight: 600;
+}
+
+.dnd5e-custom-sheet-config .form-fields {
+  flex: 1.4;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.dnd5e-custom-sheet-config .range-value {
+  min-width: 3.2rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
 }

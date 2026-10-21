@@ -1,10 +1,10 @@
 {
-  "id": "dnd5e-custom-actor-sheets",
-  "title": "DnD5e Custom Actor Sheets",
-  "version": "1.0.0",
+  "id": "nonchalantwombat-custom-dnd-sheets",
+  "title": "NonchalantWombat: Custom D&D Character Sheets",
+  "version": "1.v14.1",
   "compatibility": {
-    "minimum": "12",
-    "verified": "12"
+    "minimum": "14",
+    "verified": "14"
   },
   "styles": [
     "styles/customcss.css"
@@ -15,8 +15,8 @@
         "id": "dnd5e",
         "type": "system",
         "compatibility": {          
-          "minimum": "4.0.0",
-          "verified": "4.1.1"
+          "minimum": "6.0.0",
+          "verified": "6.0.6"
         }
       }
     ]
@@ -24,6 +24,13 @@
   "esmodules": [
     "scripts/custom-actor-sheets-5e-script.mjs"
   ],
+  "media": [
+		{
+            "type": "setup",
+            "url": "modules/nonchalantwombat-custom-dnd-sheets/images/Custom_Sheet_Example.png",
+            "thumbnail": "modules/nonchalantwombat-custom-dnd-sheets/images/Custom_Sheet_Example.png"
+        }
+	],
   "description": "This simple module allows for selecting different colors and background art for the D&amp;D 5e system for actor sheets. Use it to customize the visual appearance of your character sheets for maximum visual appeal!",
   "authors": [
     {
@@ -34,5 +41,8 @@
   ],
   "url": "https://github.com/NonchalantWombat/Custom-Character-Sheets-5e/tree/main",
   "download": "https://github.com/NonchalantWombat/Custom-Character-Sheets-5e/archive/refs/heads/main.zip",
-  "manifest": "https://raw.githubusercontent.com/NonchalantWombat/Custom-Character-Sheets-5e/refs/heads/main/module.json"
+  "manifest": "https://raw.githubusercontent.com/NonchalantWombat/Custom-Character-Sheets-5e/refs/heads/main/module.json",
+  "flags": {
+    "canUpload": true
+  }
 }

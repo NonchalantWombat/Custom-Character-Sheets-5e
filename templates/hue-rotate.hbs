@@ -1,0 +1,124 @@
+<div class="dnd5e-custom-sheet-config">
+  <fieldset>
+    <legend>Banner Artwork</legend>
+
+    <div class="form-group">
+      <label for="background-image-select">Preset Banner</label>
+      <div class="form-fields">
+        <select id="background-image-select" name="backgroundImage">
+          {{selectOptions bannerChoices selected=backgroundImage}}
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group" id="custom-banner-group" style="{{#unless isCustom}}display: none;{{/unless}}">
+      <label for="custom-background-path">Custom Image Path</label>
+      <div class="form-fields">
+        <input type="text" id="custom-background-path" name="customBackgroundPath" value="{{customBackgroundPath}}" placeholder="path/to/banner.webp">
+        <button type="button" class="icon fa-solid fa-file-import" data-action="browseImage" title="Browse Files"></button>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="hue-slider">Banner Hue</label>
+      <div class="form-fields">
+        <input type="range" id="hue-slider" name="hueValue" min="0" max="360" step="1" value="{{hueValue}}">
+        <span class="range-value" id="hue-value">{{hueValue}}°</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="saturation-slider">Banner Saturation</label>
+      <div class="form-fields">
+        <input type="range" id="saturation-slider" name="saturationValue" min="0" max="200" step="1" value="{{saturationValue}}">
+        <span class="range-value" id="saturation-value">{{saturationValue}}%</span>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>1. Frames, Filigree &amp; Stat Shields</legend>
+
+    <div class="form-group">
+      <label for="frame-hue-slider">Frame Hue</label>
+      <div class="form-fields">
+        <input type="range" id="frame-hue-slider" name="frameHueValue" min="0" max="360" step="1" value="{{frameHueValue}}">
+        <span class="range-value" id="frame-hue-value">{{frameHueValue}}°</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="frame-saturation-slider">Frame Saturation</label>
+      <div class="form-fields">
+        <input type="range" id="frame-saturation-slider" name="frameSaturationValue" min="0" max="250" step="1" value="{{frameSaturationValue}}">
+        <span class="range-value" id="frame-saturation-value">{{frameSaturationValue}}%</span>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>2. Headers &amp; Navigation Tabs</legend>
+
+    <div class="form-group">
+      <label for="header-hue-slider">Header Hue</label>
+      <div class="form-fields">
+        <input type="range" id="header-hue-slider" name="headerHueValue" min="0" max="360" step="1" value="{{headerHueValue}}">
+        <span class="range-value" id="header-hue-value">{{headerHueValue}}°</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="header-saturation-slider">Header Saturation</label>
+      <div class="form-fields">
+        <input type="range" id="header-saturation-slider" name="headerSaturationValue" min="0" max="250" step="1" value="{{headerSaturationValue}}">
+        <span class="range-value" id="header-saturation-value">{{headerSaturationValue}}%</span>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>3. Buttons, Pips &amp; Badges</legend>
+
+    <div class="form-group">
+      <label for="button-hue-slider">Button Hue</label>
+      <div class="form-fields">
+        <input type="range" id="button-hue-slider" name="buttonHueValue" min="0" max="360" step="1" value="{{buttonHueValue}}">
+        <span class="range-value" id="button-hue-value">{{buttonHueValue}}°</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="button-saturation-slider">Button Saturation</label>
+      <div class="form-fields">
+        <input type="range" id="button-saturation-slider" name="buttonSaturationValue" min="0" max="250" step="1" value="{{buttonSaturationValue}}">
+        <span class="range-value" id="button-saturation-value">{{buttonSaturationValue}}%</span>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>4. Ability Score Cards (Rectangles)</legend>
+
+    <div class="form-group">
+      <label for="card-hue-slider">Card Hue</label>
+      <div class="form-fields">
+        <input type="range" id="card-hue-slider" name="cardHueValue" min="0" max="360" step="1" value="{{cardHueValue}}">
+        <span class="range-value" id="card-hue-value">{{cardHueValue}}°</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="card-saturation-slider">Card Saturation</label>
+      <div class="form-fields">
+        <input type="range" id="card-saturation-slider" name="cardSaturationValue" min="0" max="250" step="1" value="{{cardSaturationValue}}">
+        <span class="range-value" id="card-saturation-value">{{cardSaturationValue}}%</span>
+      </div>
+    </div>
+  </fieldset>
+
+  <footer class="form-footer">
+    <button type="button" data-action="resetDefaults">
+      <i class="fa-solid fa-rotate-left"></i> Reset All to Default
+    </button>
+  </footer>
+</div>
