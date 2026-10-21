@@ -3,7 +3,7 @@
  * Adapted from original module by NonchalantWombat
  */
 
-const MODULE_ID = "dnd5e-custom-actor-sheets";
+const MODULE_ID = "nonchalantwombat-custom-dnd-sheets";
 const FLAG_KEY = "customStyles";
 
 const BANNER_CHOICES = {
