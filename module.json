@@ -22,7 +22,7 @@
     ]
   },
   "esmodules": [
-    "scripts/custom-actor-sheets-5e-script.mjs"
+    "scripts/main.mjs"
   ],
   "media": [
 		{
