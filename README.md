@@ -7,3 +7,6 @@
 
 This module allows for restyling of some of the DnD5e System components, specifically actor character sheets art and colors, for Foundry VTT V14.
 To install, paste the following JSON link into the Foundry Module Manager: https://raw.githubusercontent.com/NonchalantWombat/Custom-Character-Sheets-5e/refs/heads/main/module.json
+
+![An example of a 5e Character Sheet with Customizations Enabled:](images/Custom_Sheet_Example.png)
+
